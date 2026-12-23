@@ -1,221 +1,55 @@
-# 🚀 **TechFlow AI - Voice Commerce for WhatsApp**
-
 <div align="center">
 
-![TechFlow AI Banner](https://img.shields.io/badge/TechFlow-AI-blue?style=for-the-badge&logo=whatsapp&logoColor=white)
+# TechFlow AI
 
-[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
-[![GPT-5](https://img.shields.io/badge/GPT--5-Ready-green.svg)](https://openai.com/)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-Business_API-25D366.svg)](https://www.whatsapp.com/business/api)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Live-success.svg)]()
+**Shop on WhatsApp by sending a voice note in your own language.**
 
-**🌍 Democratizing E-Commerce for 2 Billion WhatsApp Users**
+This repo holds the Streamlit dashboard that presents the TechFlow AI idea: the problem, how the voice ordering flow works, the tech stack and the plan.
 
-[Live Demo](https://wa.me/14155238886) • [Video Demo](https://youtube.com/demo) • [Documentation](docs/) • [Dashboard](https://techflow-ai.streamlit.app)
+<img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
+<img src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white" alt="Plotly">
+<img src="https://img.shields.io/badge/WhatsApp-voice_commerce-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp">
 
 </div>
 
----
+## The idea
 
-## 📋 **Table of Contents**
+A lot of people who could shop online don't, because shopping apps expect them to type, often in English. Almost all of them already use WhatsApp and send voice notes every day.
 
-- [🎯 Overview](#-overview)
-- [🔥 Problem We Solve](#-problem-we-solve)
-- [💡 Solution](#-solution)
-- [✨ Features](#-features)
-- [🛠️ Tech Stack](#️-tech-stack)
-- [🚀 Quick Start](#-quick-start)
-- [📱 Usage](#-usage)
-- [🏗️ Architecture](#️-architecture)
-- [📊 Results](#-results)
-- [🗺️ Roadmap](#️-roadmap)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
-- [📞 Contact](#-contact)
+TechFlow AI lets a customer send a voice note like "Mujhe laptop chahiye" or "Show phones under $500". The message is transcribed with Whisper, an OpenAI model works out what they want, and the bot replies with matching products and confirms the order, all inside WhatsApp through Twilio.
 
----
-
-## 🎯 **Overview**
-
-TechFlow AI transforms WhatsApp into a powerful voice commerce platform, enabling 2 billion users worldwide to shop using voice messages in their native language. No typing, no app downloads - just speak and shop!
-
-### **🏆 Hackathon Winner - AI Innovation Challenge 2024**
-
-```python
-# Shop in any language with just voice
-"Bhai, mujhe laptop chahiye" → 💻 Shows laptops → ✅ Order confirmed
-"I need iPhone under $500" → 📱 Shows options → ✅ Order placed
-"আমি জুতা কিনতে চাই" → 👟 Shows shoes → ✅ Order done
+```
+voice note on WhatsApp ──> Twilio ──> Whisper (speech to text) ──> LLM (intent, products) ──> reply and order
 ```
 
----
+## What's in this repo
 
-## 🔥 **Problem We Solve**
+`user_dashboard.py` is a single Streamlit app with eight sections you move through from the sidebar:
 
-<div align="center">
+| Section | What it shows |
+|---|---|
+| Home | The pitch in one screen |
+| Problem | Who gets left out of online shopping and why |
+| Solution | The three-step voice ordering flow |
+| Live Demo | Sample voice requests in Urdu, English and Bengali |
+| Tech Stack | Twilio, Whisper, the LLM layer and the database |
+| Market | Market size charts |
+| Impact | Who it helps |
+| Future | The rollout plan |
 
-| Problem | Impact |
-|---------|--------|
-| 780 million people can't type efficiently | Excluded from e-commerce |
-| 65% prefer voice over text | No voice shopping solution |
-| Language barriers | 87% customer loss |
-| **Lost Opportunity** | **$500 Billion annually** |
+The charts use sample numbers for the presentation. The WhatsApp bot and webhook code are not in this repo.
 
-</div>
-
-### **Real Stories:**
-- 👵 **Fatima (Karachi):** "I can't type in English but want to shop online"
-- 🧓 **Rahman's Mother (Dhaka):** "I have money but can't use shopping apps"
-- 👨 **Carlos (São Paulo):** "My grandparents need voice shopping"
-
----
-
-## 💡 **Solution**
-
-### **How It Works - 3 Simple Steps:**
-
-```mermaid
-graph LR
-    A[🎤 Voice Message] --> B[🤖 AI Processing]
-    B --> C[✅ Order Confirmed]
-    
-    style A fill:#25D366
-    style B fill:#0066CC
-    style C fill:#00C851
-```
-
-1. **Send Voice Note** - Customer sends WhatsApp voice message in ANY language
-2. **AI Processes** - GPT-5 understands intent, language, and context instantly
-3. **Order Complete** - Confirmation sent, order processed, customer happy!
-
----
-
-## ✨ **Features**
-
-### **🌍 Multilingual Support**
-- ✅ 60+ languages supported
-- ✅ Automatic language detection
-- ✅ Mixed language understanding
-- ✅ Regional dialects & accents
-
-### **🛍️ Shopping Features**
-- 🛒 Voice-based product search
-- 💰 Budget-based recommendations
-- 📦 Multi-item cart management
-- 🎯 Personalized suggestions
-- 📊 Order tracking
-- 💳 Multiple payment options
-
-### **🤖 AI Capabilities**
-- 🧠 GPT-5 with 256K context window
-- 🎤 Whisper API for transcription
-- 💬 Natural conversation flow
-- 🔄 Context retention across messages
-- ⚡ 1.2 second response time
-
-### **👨‍💼 Merchant Dashboard**
-- 📈 Real-time analytics
-- 📊 Sales tracking
-- 👥 Customer insights
-- 📦 Inventory management
-- 💼 Order management
-
----
-
-## 🛠️ **Tech Stack**
-
-<div align="center">
-
-| Layer | Technology | Purpose |
-|-------|------------|---------|
-| **AI Engine** | GPT-5, Whisper API | Language processing & voice transcription |
-| **Backend** | Python, FastAPI, Flask | API & webhook handling |
-| **Database** | PostgreSQL (Neon) | Cloud database |
-| **Messaging** | Twilio, WhatsApp Business API | Communication layer |
-| **Frontend** | Streamlit, Plotly | Dashboard & analytics |
-| **Infrastructure** | Docker, ngrok | Deployment & tunneling |
-
-</div>
-
----
-
-## 🚀 **Quick Start**
-
-### **Prerequisites**
+## Run it locally
 
 ```bash
-Python 3.12+
-PostgreSQL
-Twilio Account
-OpenAI API Key
-WhatsApp Business Account (or Sandbox)
+git clone https://github.com/muhammadibrahim313/Tech-Flow-ai.git
+cd Tech-Flow-ai
+pip install streamlit plotly pandas numpy
+streamlit run user_dashboard.py
 ```
 
-### **Installation**
+The dashboard only needs those four packages. `requirements.txt` is the full environment from the original project, including the bot's packages.
 
-1. **Clone the repository**
-```bash
-git clone https://github.com/yourusername/techflow-ai.git
-cd techflow-ai
-```
+## Contact
 
-2. **Install dependencies**
-```bash
-pip install -r requirements.txt
-```
-
-3. **Set up environment variables**
-```bash
-cp .env.example .env
-# Edit .env with your credentials
-```
-
-```env
-# .env file
-OPENAI_API_KEY=your_openai_key
-TWILIO_ACCOUNT_SID=......
-TWILIO_AUTH_TOKEN=your_auth_token
-DATABASE_URL=postgresql://user:pass@host/dbname
-```
-
-4. **Initialize database**
-```bash
-python database.py
-```
-
-5. **Start the webhook server**
-```bash
-python whatsapp_webhook.py
-```
-
-6. **Set up ngrok tunnel**
-```bash
-ngrok http 5000
-# Copy the HTTPS URL
-```
-
-7. **Configure Twilio webhook**
-```
-Go to Twilio Console > WhatsApp Sandbox
-Set webhook URL: https://your-ngrok-url.ngrok.io/webhook
-```
-
-8. **Launch dashboard (optional)**
-```bash
-streamlit run hackathon_dashboard.py
-```
-
----
-
-## 📱 **Usage**
-
-### **For Customers:**
-
-1. **Join Sandbox (Development)**
-   - Send WhatsApp message to: **+1 415 523 8886**
-   - Type: `join quite-putting`
-
-2. **Start Shopping**
-   ```
-   Send: "Hello"
+Reach me on [LinkedIn](https://www.linkedin.com/in/ibrahimqasmi313/) or [Kaggle](https://www.kaggle.com/ibrahimqasimi), or open an issue.
